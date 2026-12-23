@@ -10,10 +10,31 @@
 @namespace 'http://www.w3.org/1999/xhtml';
 
 /* #region Basic */
-/* Non inherited */
+/* Inherited Styles */
+html {
+  /* `all:unset` DO PRESERVE inheritance of this properties. So we specify this
+   *  styles for the :root, so they don't override styles from the parent nodes.
+   *  This override happens event if reset styles loaded in @layer, because
+   *  @layer applies per-node basis. So this styles from `@layer { * { ... } }`
+   *  would always have higher priority that ANY style from the parent node no
+   *  matter of specificity, layer usage, layer order and etc.
+   */
+
+  line-height: 1;
+  font-synthesis: none;
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+/* Non Inherited Styles */
 *,
 ::before,
 ::after {
+  /* This styles can be specifies for every node because no parent can affect
+   *  them anyways.
+   */
+
   all: unset;
 
   display: revert-layer;
@@ -22,23 +43,11 @@
   min-width: 0;
   flex-grow: 0;
   flex-shrink: 0;
-}
 
-/* Inherited */
-/* Can't be moved to html styles, because `all: unset` applies to all elements
- *  so should this styles too.
- */
-*,
-::before,
-::after {
-  -webkit-locale: revert-layer; /* https://github.com/elad2412/the-new-css-reset/issues/36 */
-
-  line-height: 1;
-  font-synthesis: none;
-
-  -moz-text-size-adjust: none;
-  -webkit-text-size-adjust: none;
-  text-size-adjust: none;
+  /* Unlike properties from above this IS inherited property. But we forced to
+   *  specify it because of the bug https://github.com/elad2412/the-new-css-reset/issues/36
+   */
+  -webkit-locale: revert-layer;
 }
 /* #endregion Basic */
 
@@ -97,7 +106,6 @@ video {
   max-inline-size: 100%;
   max-block-size: 100%;
 
-  /* Has no effect on <iframe>, <embed>, and elements */
   object-fit: contain;
 }
 
